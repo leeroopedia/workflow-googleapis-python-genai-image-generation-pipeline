@@ -1,0 +1,47 @@
+# Image Generation Pipeline - Default Configuration
+# ================================================
+# Copy this file and modify for your use case.
+
+# Client settings
+client:
+  # Backend: "gemini" (Gemini Developer API) or "vertex" (Vertex AI)
+  # Upscaling and editing require "vertex"
+  backend: "gemini"
+
+  # For Gemini Developer API: set GOOGLE_API_KEY env var or specify here
+  # api_key: ""
+
+  # For Vertex AI: set these values
+  # project: "your-gcp-project-id"
+  # location: "us-central1"
+
+# Image generation settings
+generation:
+  model: "imagen-4.0-generate-001"
+  number_of_images: 1
+  aspect_ratio: "1:1"
+  output_mime_type: "image/png"
+  include_rai_reason: true
+  # negative_prompt: ""
+  # safety_filter_level: "BLOCK_MEDIUM_AND_ABOVE"
+  # enhance_prompt: true
+
+# Image upscaling settings (Vertex AI only)
+upscaling:
+  model: "imagen-4.0-upscale-preview"
+  upscale_factor: "x2"
+  output_mime_type: "image/png"
+
+# Image editing settings (Vertex AI only)
+editing:
+  model: "imagen-3.0-capability-001"
+  edit_mode: "EDIT_MODE_INPAINT_INSERTION"
+  number_of_images: 1
+  include_rai_reason: true
+  mask_mode: "MASK_MODE_FOREGROUND"
+  mask_dilation: 0.06
+
+# Output settings
+output:
+  directory: "output"
+  filename_prefix: "generated"
